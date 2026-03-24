@@ -2,32 +2,164 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>TechStore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore | Tienda de Tecnología</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <h1>TechStore</h1>
+    <!-- HEADER CON LOGO Y NAVEGACIÓN -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-cog fa-spin"></i>
+            </div>
+            <h1 class="logo-text">TechStore</h1>
+        </div>
+        <div class="header-icons">
+            <a href="#" class="header-icon" id="searchIcon">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="#" class="header-icon cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
 
-    <div class="filtros">
-        <button onclick="filtrar('todos')" class="activo">Mostrar todos</button>
-        <button onclick="filtrar('celular')">Celulares</button>
-        <button onclick="filtrar('laptop')">Laptops</button>
-        <button onclick="filtrar('accesorio')">Accesorios</button>
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="search-bar" id="searchBar">
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+        <button id="closeSearch"><i class="fas fa-times"></i></button>
     </div>
 
-    <div class="productos">
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">
+                <i class="fas fa-cog fa-spin"></i>
+            </div>
+            <h2>Bienvenido a TechStore</h2>
+            <p>Los mejores productos tecnológicos al mejor precio</p>
+            <div class="hero-badge">🚚 Envío gratis en compras mayores a $5,000</div>
+        </div>
+    </section>
 
-        <div class="producto celular">iPhone 14</div>
-        <div class="producto celular">Samsung Galaxy S23</div>
-
-        <div class="producto laptop">MacBook Air</div>
-        <div class="producto laptop">Dell XPS</div>
-
-        <div class="producto accesorio">Audífonos</div>
-        <div class="producto accesorio">Mouse Gamer</div>
-
+    <!-- FILTROS Y CONTADOR -->
+    <div class="filtros-section">
+        <div class="filtros">
+            <button class="filtro-btn active" data-categoria="todos">
+                <i class="fas fa-th-large"></i> Todos
+            </button>
+            <button class="filtro-btn" data-categoria="celular">
+                <i class="fas fa-mobile-alt"></i> Celulares
+            </button>
+            <button class="filtro-btn" data-categoria="laptop">
+                <i class="fas fa-laptop"></i> Laptops
+            </button>
+            <button class="filtro-btn" data-categoria="accesorio">
+                <i class="fas fa-headphones"></i> Accesorios
+            </button>
+            <button class="filtro-btn" data-categoria="tablet">
+                <i class="fas fa-tablet-alt"></i> Tablets
+            </button>
+        </div>
+        <div class="contador-productos">
+            <span id="productosCount">0</span> productos encontrados
+        </div>
     </div>
+
+    <!-- PRODUCTOS EN GRID -->
+    <div class="productos-grid" id="productosGrid"></div>
+
+    <!-- BANNER DE OFERTA -->
+    <section class="oferta-banner">
+        <div class="oferta-content">
+            <i class="fas fa-tag"></i>
+            <div>
+                <h3>¡Oferta especial!</h3>
+                <p>Hasta 20% de descuento en productos seleccionados</p>
+            </div>
+            <button class="btn-oferta" onclick="filtrarOfertas()">Ver ofertas</button>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h3><i class="fas fa-envelope"></i> Suscríbete</h3>
+        <p>Recibe ofertas exclusivas y novedades</p>
+        <div class="newsletter-form">
+            <input type="email" id="newsEmail" placeholder="Tu correo electrónico">
+            <button onclick="suscribir()">Suscribirse</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-cog fa-spin"></i>
+                    <span>TechStore</span>
+                </div>
+                <p>Tu tienda de tecnología favorita</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces rápidos</h4>
+                <a href="#">Inicio</a>
+                <a href="#">Productos</a>
+                <a href="#">Ofertas</a>
+                <a href="#">Contacto</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +52 656 123 4567</p>
+                <p><i class="fas fa-envelope"></i> contacto@techstore.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Ciudad Juárez, México</p>
+            </div>
+            <div class="footer-section">
+                <h4>Métodos de pago</h4>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-paypal"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TechStore - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- CARRITO SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <p style="text-align:center; color:#888;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-checkout" onclick="finalizarCompra()">Finalizar compra</button>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE -->
+    <div id="notification" class="notification"></div>
 
     <script src="script.js"></script>
 </body>
